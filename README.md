@@ -142,7 +142,7 @@ Les captures disponibles sont organisées autour des étapes suivantes :
 | `16-resultat-gpo-client.png` | Résultat côté Windows 11 : session, fond d'écran et lecteur E: |
 | `17-verification-identite-domaine.png` | Identité complète de l'utilisateur dans le domaine |
 | `18-validation-acces-utilisateursmoi.png` | Vérification d'identité de la session utilisée |
-| `19-resultat-gpresult.png` | Rapport RSoP : `GP_Mappage_Promo` appliquée à `OCLOCK\b.lee` |
+| `19-resultatGPresult.png` | Rapport RSoP : `GP_Mappage_Promo` appliquée à `OCLOCK\b.lee` |
 
 Les captures sont des éléments de preuve de configuration et de vérification. Lorsqu'une capture ne montre pas un test fonctionnel complet, le README le précise au lieu de présenter le résultat comme acquis.
 
@@ -170,3 +170,80 @@ Pour aller plus loin dans un environnement réel, plusieurs points mériteraient
 - Group Policy Management
 - NTFS / partages SMB
 - File Server Resource Manager (FSRM)
+
+
+## Galerie des captures
+
+Les captures originales sont conservées dans le dossier [`screenshots/`](screenshots/). Elles sont affichées ci-dessous pour permettre une consultation directe depuis le dépôt.
+
+### 01 — 01-configuration-ip-serveur.png
+
+![01-configuration-ip-serveur.png](screenshots/01-configuration-ip-serveur.png)
+
+### 02 — 02et03-renommage-serveur-mmanager.png
+
+![02et03-renommage-serveur-mmanager.png](screenshots/02et03-renommage-serveur-mmanager.png)
+
+### 03 — 04-structure-active-directory.png
+
+![04-structure-active-directory.png](screenshots/04-structure-active-directory.png)
+
+### 04 — 05-utilisateurs-active-directory..png
+
+![05-utilisateurs-active-directory..png](screenshots/05-utilisateurs-active-directory..png)
+
+### 05 — 06-groupes-securite.png
+
+![06-groupes-securite.png](screenshots/06-groupes-securite.png)
+
+### 06 — 07-console-dns-zones.png
+
+![07-console-dns-zones.png](screenshots/07-console-dns-zones.png)
+
+### 07 — 08-disque-donnees-partagesetdossierpromo.png
+
+![08-disque-donnees-partagesetdossierpromo.png](screenshots/08-disque-donnees-partagesetdossierpromo.png)
+
+### 08 — 09-permissions-ntfs.png
+
+![09-permissions-ntfs.png](screenshots/09-permissions-ntfs.png)
+
+### 09 — 10-partages-reseau.png
+
+![10-partages-reseau.png](screenshots/10-partages-reseau.png)
+
+### 10 — 11-console-gestion-gpo.png
+
+![11-console-gestion-gpo.png](screenshots/11-console-gestion-gpo.png)
+
+### 11 — 12-gpo-mappage-lecteurs.png
+
+![12-gpo-mappage-lecteurs.png](screenshots/12-gpo-mappage-lecteurs.png)
+
+### 12 — 13-configmappage.png
+
+![13-configmappage.png](screenshots/13-configmappage.png)
+
+### 13 — 14-configuration-quotaetrolefsrmetappli.png
+
+![14-configuration-quotaetrolefsrmetappli.png](screenshots/14-configuration-quotaetrolefsrmetappli.png)
+
+### 14 — 15-filtrage-fichiers-fsrmetappli.png
+
+![15-filtrage-fichiers-fsrmetappli.png](screenshots/15-filtrage-fichiers-fsrmetappli.png)
+
+### 15 — 16-resultat-gpo-client.png
+
+![16-resultat-gpo-client.png](screenshots/16-resultat-gpo-client.png)
+
+### 16 — 17-verification-identite-domaine.png
+
+![17-verification-identite-domaine.png](screenshots/17-verification-identite-domaine.png)
+
+### 17 — 18-validation-acces-utilisateursmoi.png
+
+![18-validation-acces-utilisateursmoi.png](screenshots/18-validation-acces-utilisateursmoi.png)
+
+### 18 — 19-resultatGPresult.png
+
+![19-resultatGPresult.png](screenshots/19-resultatGPresult.png)
