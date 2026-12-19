@@ -141,6 +141,33 @@ Le rapport de stratégie de groupe (`gpresult`) confirme que `GP_Mappage_Promo` 
 ![Rapport gpresult de l'utilisateur b.lee](screenshots/19-resultatGPresult.png)
 
 
+
+### Stratégies de mot de passe et verrouillage des comptes
+
+La stratégie **Default Domain Policy**, liée à la racine du domaine, définit les paramètres de mot de passe applicables aux comptes du domaine. Ce réglage est placé au niveau du domaine : une GPO liée uniquement à une OU ne définit pas la stratégie de mot de passe du domaine pour les comptes AD classiques.
+
+Les paramètres visibles dans la stratégie sont les suivants :
+
+| Paramètre | Valeur configurée |
+|---|---:|
+| Longueur minimale | 9 caractères |
+| Exigences de complexité | Activées |
+| Historique des mots de passe | 5 mots de passe mémorisés |
+| Durée de vie maximale | 90 jours |
+| Durée de vie minimale | 1 jour |
+
+![Paramètres de stratégie de mot de passe dans Default Domain Policy](screenshots/20-GPOMDP.png)
+
+La vérification a été réalisée lors de la création d'un compte utilisateur : une tentative de définition d'un mot de passe ne respectant pas les exigences a été refusée par Active Directory. Cette capture confirme le contrôle des critères de mot de passe au moment de la création du compte.
+
+![Refus d'un mot de passe ne respectant pas la stratégie](screenshots/21-creationutilisateur.png)
+
+La stratégie de verrouillage de compte est également définie dans **Default Domain Policy**. La configuration visible prévoit un verrouillage après **10 tentatives d'ouverture de session infructueuses**, pour une durée de **10 minutes**, avec une réinitialisation du compteur après 10 minutes.
+
+![Paramètres de verrouillage des comptes](screenshots/22-stratverouillagecompte.png)
+
+Ces paramètres visent à ralentir les tentatives répétées d'authentification. La capture documente la configuration ; aucun test de déclenchement effectif du verrouillage n'est revendiqué dans cet atelier.
+
 ---
 
 ## 5. Gestion des quotas et filtrage avec FSRM
