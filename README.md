@@ -170,48 +170,6 @@ La capture prouve la présence et le mode actif des filtres. Elle ne montre pas 
 
 ![Filtres de fichiers FSRM actifs](screenshots/15-filtrage-fichiers-fsrmetappli.png)
 
-
----
-
-## 6. Vérifications réalisées et éléments de preuve
-
-Les captures disponibles sont organisées autour des étapes suivantes :
-
-| Fichier de capture | Élément documenté |
-|---|---|
-| `01-configuration-ip-serveur.png` | Configuration réseau de `SRV-DC01` |
-| `02et03-renommage-serveur-mmanager.png` | Nom du serveur et appartenance au domaine |
-| `04-structure-active-directory.png` | Domaine et OU des promotions |
-| `05-utilisateurs-active-directory..png` | Comptes utilisateurs |
-| `06-groupes-securite.png` | Groupes globaux et membres |
-| `07-console-dns-zones.png` | Zone DNS directe et enregistrements |
-| `08-disque-donnees-partagesetdossierpromo.png` | Volume R: et arborescence des dossiers |
-| `09-permissions-ntfs.png` | Permissions NTFS du dossier Volva |
-| `10-partages-reseau.png` | Autorisations du partage Volva |
-| `11-console-gestion-gpo.png` | GPO et liens aux unités d'organisation |
-| `12-gpo-mappage-lecteurs.png` | Préférence de mappage de lecteur |
-| `13-configmappage.png` | Paramètres du lecteur réseau |
-| `14-configuration-quotaetrolefsrmetappli.png` | Cinq quotas FSRM de 30 Go |
-| `15-filtrage-fichiers-fsrmetappli.png` | Filtres actifs `Blocage_DIVX` |
-| `16-resultat-gpo-client.png` | Résultat côté Windows 11 : session, fond d'écran et lecteur E: |
-| `17-verification-identite-domaine.png` | Identité complète de l'utilisateur dans le domaine |
-| `18-validation-acces-utilisateursmoi.png` | Vérification d'identité de la session utilisée |
-| `19-resultatGPresult.png` | Rapport RSoP : `GP_Mappage_Promo` appliquée à `OCLOCK\b.lee` |
-
-Les captures sont des éléments de preuve de configuration et de vérification. Lorsqu'une capture ne montre pas un test fonctionnel complet, le README le précise au lieu de présenter le résultat comme acquis.
-
----
-
-## 7. Pistes d'amélioration
-
-Pour aller plus loin dans un environnement réel, plusieurs points mériteraient d'être approfondis :
-
-- tester explicitement les accès autorisés et refusés avec plusieurs comptes de promotions ;
-- vérifier le blocage effectif d'un fichier correspondant au filtre FSRM depuis un poste client ;
-- documenter les seuils et notifications de quota s'ils sont configurés ;
-- compléter les vérifications des GPO de fond d'écran et de socle utilisateur avec des rapports `gpresult` dédiés ;
-- formaliser une stratégie de sauvegarde et de restauration des données partagées et de l'annuaire.
-
 ---
 
 ## Environnement
