@@ -20,7 +20,13 @@ Mise en place d'un environnement Windows Server / Windows 11 pour centraliser l'
 | Volume de données | `R:\` — Promotions Entreprise |
 | Répertoire des partages | `R:\Partages` |
 
+![Configuration IPv4 du contrôleur de domaine](screenshots/01-configuration-ip-serveur.png)
+
+
 Le serveur héberge Active Directory Domain Services et la zone DNS du domaine. Le client Windows 11 est joint au domaine et utilise le contrôleur de domaine comme serveur DNS.
+
+![Nom et configuration du serveur](screenshots/02et03-renommage-serveur-mmanager.png)
+
 
 ### Organisation Active Directory
 
@@ -32,9 +38,18 @@ Une unité d'organisation `Promotions` regroupe cinq sous-unités :
 - `Volva`
 - `Zinc`
 
+
+![Structure des unités d'organisation Active Directory](screenshots/04-structure-active-directory.png)
+
 Les comptes utilisateurs sont placés dans l'unité correspondant à leur promotion. Des groupes de sécurité globaux sont créés pour organiser les appartenances, notamment `GS_PromoBasilic`, `GS_PromoHeimdall`, `GS_PromoLicorne`, `GS_PromoVolva` et `GS_PromoZinc`.
 
 La capture des groupes montre également le groupe `GS_Promotions`. Les appartenances affichées sont celles de l'environnement au moment de la capture.
+
+![Comptes utilisateurs Active Directory](screenshots/05-utilisateurs-active-directory..png)
+
+
+![Groupes de sécurité et appartenances](screenshots/06-groupes-securite.png)
+
 
 ---
 
@@ -48,6 +63,9 @@ La zone de recherche directe `oclock.lan` est présente sur `SRV-DC01`. La captu
 - une zone de recherche inversée `0.0.10.in-addr.arpa`.
 
 Le DNS du poste client doit pointer vers le DNS du domaine afin de permettre la découverte du contrôleur et les opérations liées à Active Directory.
+
+![Zone DNS et enregistrements du domaine](screenshots/07-console-dns-zones.png)
+
 
 ---
 
@@ -63,6 +81,9 @@ Un volume de données `R:\` est utilisé pour séparer les données partagées d
 | `Commun_PromoVolva` | Espace commun de la promotion Volva |
 | `Commun_PromoZinc` | Espace commun de la promotion Zinc |
 
+![Volume R et arborescence des dossiers partagés](screenshots/08-disque-donnees-partagesetdossierpromo.png)
+
+
 ### Permissions NTFS et partage
 
 Les captures de permissions portent notamment sur le dossier `R:\Partages\Commun_PromoVolva`. Elles montrent la présence du groupe `GS_PromoVolva`, du compte administrateur utilisé pendant l'atelier et des groupes système / administrateurs.
@@ -70,6 +91,12 @@ Les captures de permissions portent notamment sur le dossier `R:\Partages\Commun
 Les autorisations NTFS contrôlent les droits sur le dossier et son contenu. Les autorisations de partage constituent un second niveau de contrôle lors d'un accès par le réseau. Les deux couches doivent être cohérentes : les droits effectifs sur un accès SMB résultent de leur combinaison.
 
 **Périmètre de la preuve :** les captures fournies illustrent la configuration de l'espace Volva. Elles ne constituent pas, à elles seules, une preuve détaillée de toutes les ACL de chacun des cinq dossiers.
+
+![Permissions NTFS du dossier Volva](screenshots/09-permissions-ntfs.png)
+
+
+![Autorisations du partage réseau Volva](screenshots/10-partages-reseau.png)
+
 
 ---
 
@@ -81,7 +108,16 @@ La console de gestion des stratégies montre notamment :
 - `GP_Socle_Etudiants` ;
 - des stratégies de fond d'écran par promotion, dont `GP_FondEcran_Volva`, `GP_FondEcran_Licorne`, `GP_FondEcran_Basilic`, `GP_FondEcran_Heimdall` et `GP_FondEcran_Zinc`.
 
+![Console de gestion des stratégies de groupe](screenshots/11-console-gestion-gpo.png)
+
+
 La stratégie `GP_Mappage_Promo` utilise les préférences utilisateur de mappage de lecteurs. La capture de configuration montre un mappage du partage `\\SRV-DC01\Commun_PromoVolva` vers le lecteur `E:`.
+
+![Paramétrage de la préférence de mappage de lecteurs](screenshots/12-gpo-mappage-lecteurs.png)
+
+
+![Configuration du lecteur réseau E](screenshots/13-configmappage.png)
+
 
 ### Vérification côté client
 
@@ -92,6 +128,18 @@ Sur `CLI-W11-01`, la session de Bruce Lee (`b.lee@oclock.lan`) montre :
 - le lecteur réseau `Commun_PromoVolva` monté en `E:`.
 
 Le rapport de stratégie de groupe (`gpresult`) confirme que `GP_Mappage_Promo` est appliquée à l'utilisateur `OCLOCK\b.lee`, dont le compte se trouve dans l'OU `Volva`. Cette sortie confirme l'application de cette GPO pour cet utilisateur ; elle ne prouve pas à elle seule le fonctionnement de toutes les autres stratégies listées dans la console.
+
+![Résultat des stratégies sur le poste Windows 11](screenshots/16-resultat-gpo-client.png)
+
+
+![Vérification de l'identité de domaine](screenshots/17-verification-identite-domaine.png)
+
+
+![Validation de la session utilisateur](screenshots/18-validation-acces-utilisateursmoi.png)
+
+
+![Rapport gpresult de l'utilisateur b.lee](screenshots/19-resultatGPresult.png)
+
 
 ---
 
@@ -111,11 +159,17 @@ La console FSRM montre cinq quotas **non conditionnels** de 30 Go, un sur chacun
 
 Chaque quota est donc défini individuellement sur le dossier correspondant. La capture montre leur limite de 30 Go et leur taux d'utilisation au moment de la prise de vue.
 
+![Quotas FSRM appliqués aux dossiers de promotion](screenshots/14-configuration-quotaetrolefsrmetappli.png)
+
+
 ### Filtrage de fichiers
 
 Un filtre actif utilisant le groupe de fichiers `Blocage_DIVX` est appliqué aux cinq dossiers de promotion. Le mode actif est configuré pour bloquer les fichiers correspondant à ce groupe.
 
 La capture prouve la présence et le mode actif des filtres. Elle ne montre pas un essai d'enregistrement d'un fichier interdit depuis un poste client ; aucun résultat de test de blocage n'est donc revendiqué ici.
+
+![Filtres de fichiers FSRM actifs](screenshots/15-filtrage-fichiers-fsrmetappli.png)
+
 
 ---
 
@@ -171,79 +225,3 @@ Pour aller plus loin dans un environnement réel, plusieurs points mériteraient
 - NTFS / partages SMB
 - File Server Resource Manager (FSRM)
 
-
-## Galerie des captures
-
-Les captures originales sont conservées dans le dossier [`screenshots/`](screenshots/). Elles sont affichées ci-dessous pour permettre une consultation directe depuis le dépôt.
-
-### 01 — 01-configuration-ip-serveur.png
-
-![01-configuration-ip-serveur.png](screenshots/01-configuration-ip-serveur.png)
-
-### 02 — 02et03-renommage-serveur-mmanager.png
-
-![02et03-renommage-serveur-mmanager.png](screenshots/02et03-renommage-serveur-mmanager.png)
-
-### 03 — 04-structure-active-directory.png
-
-![04-structure-active-directory.png](screenshots/04-structure-active-directory.png)
-
-### 04 — 05-utilisateurs-active-directory..png
-
-![05-utilisateurs-active-directory..png](screenshots/05-utilisateurs-active-directory..png)
-
-### 05 — 06-groupes-securite.png
-
-![06-groupes-securite.png](screenshots/06-groupes-securite.png)
-
-### 06 — 07-console-dns-zones.png
-
-![07-console-dns-zones.png](screenshots/07-console-dns-zones.png)
-
-### 07 — 08-disque-donnees-partagesetdossierpromo.png
-
-![08-disque-donnees-partagesetdossierpromo.png](screenshots/08-disque-donnees-partagesetdossierpromo.png)
-
-### 08 — 09-permissions-ntfs.png
-
-![09-permissions-ntfs.png](screenshots/09-permissions-ntfs.png)
-
-### 09 — 10-partages-reseau.png
-
-![10-partages-reseau.png](screenshots/10-partages-reseau.png)
-
-### 10 — 11-console-gestion-gpo.png
-
-![11-console-gestion-gpo.png](screenshots/11-console-gestion-gpo.png)
-
-### 11 — 12-gpo-mappage-lecteurs.png
-
-![12-gpo-mappage-lecteurs.png](screenshots/12-gpo-mappage-lecteurs.png)
-
-### 12 — 13-configmappage.png
-
-![13-configmappage.png](screenshots/13-configmappage.png)
-
-### 13 — 14-configuration-quotaetrolefsrmetappli.png
-
-![14-configuration-quotaetrolefsrmetappli.png](screenshots/14-configuration-quotaetrolefsrmetappli.png)
-
-### 14 — 15-filtrage-fichiers-fsrmetappli.png
-
-![15-filtrage-fichiers-fsrmetappli.png](screenshots/15-filtrage-fichiers-fsrmetappli.png)
-
-### 15 — 16-resultat-gpo-client.png
-
-![16-resultat-gpo-client.png](screenshots/16-resultat-gpo-client.png)
-
-### 16 — 17-verification-identite-domaine.png
-
-![17-verification-identite-domaine.png](screenshots/17-verification-identite-domaine.png)
-
-### 17 — 18-validation-acces-utilisateursmoi.png
-
-![18-validation-acces-utilisateursmoi.png](screenshots/18-validation-acces-utilisateursmoi.png)
-
-### 18 — 19-resultatGPresult.png
-
-![19-resultatGPresult.png](screenshots/19-resultatGPresult.png)
