@@ -45,6 +45,19 @@ Les comptes utilisateurs sont placés dans l'unité correspondant à leur promot
 
 La capture des groupes montre également le groupe `GS_Promotions`. Les appartenances affichées sont celles de l'environnement au moment de la capture.
 
+### Organisation des groupes selon le modèle AGDLP
+
+L'organisation des droits s'appuie sur le principe **AGDLP** (*Accounts → Global groups → Domain Local groups → Permissions*) :
+
+1. **Accounts :** les comptes utilisateurs sont créés dans Active Directory et placés dans leur OU de promotion.
+2. **Global groups :** les utilisateurs sont regroupés selon leur appartenance, par exemple dans `GS_PromoVolva`.
+3. **Domain Local groups :** les groupes globaux sont destinés à être imbriqués dans des groupes locaux de domaine représentant les droits à accorder, par exemple `GL_etudiant_volva_RW` ou `GL_formateur_promo_RW`.
+4. **Permissions :** les groupes locaux de domaine sont utilisés dans les autorisations NTFS et SMB des dossiers partagés.
+
+Cette séparation distingue l'appartenance des utilisateurs (groupes globaux) de l'attribution des droits sur les ressources (groupes locaux de domaine). Elle facilite l'évolution des accès sans devoir modifier directement les ACL pour chaque utilisateur.
+
+**Limite de preuve dans le dépôt actuel :** les captures disponibles montrent les groupes globaux et les groupes inscrits dans les ACL du partage Volva, mais je ne retrouve pas encore de capture montrant explicitement l'imbrication des groupes globaux dans les groupes locaux de domaine. La capture dédiée à cette imbrication devra être ajoutée pour démontrer visuellement l'ensemble de la chaîne AGDLP.
+
 ![Comptes utilisateurs Active Directory](screenshots/05-utilisateurs-active-directory..png)
 
 
