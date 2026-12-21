@@ -58,7 +58,7 @@ Cette séparation distingue l'appartenance des utilisateurs (groupes globaux) de
 
 La capture suivante montre l'imbrication du groupe global `GS_Promotions` dans le groupe local de domaine `GL_formateur_promo_RW`, depuis l'onglet **Membres** des propriétés du groupe local de domaine. Elle apporte la preuve de cette étape d'imbrication dans le modèle AGDLP.
 
-![Imbrication du groupe global GS_Promotions dans le groupe local de domaine GL_formateur_promo_RW](screenshots/23-imbrication-groupes-AGDLP.png)
+![Imbrication du groupe global GS_Promotions dans le groupe local de domaine GL_formateur_promo_RW](screenshots/23-imbrication-groupes-agdlp.png)
 
 Les captures des groupes, de cette imbrication et des autorisations NTFS/SMB illustrent les différentes étapes de la gestion des accès : comptes, groupes globaux, groupes locaux de domaine, puis attribution des permissions sur les ressources.
 
@@ -155,7 +155,7 @@ Le rapport de stratégie de groupe (`gpresult`) confirme que `GP_Mappage_Promo` 
 ![Validation de la session utilisateur](screenshots/18-validation-acces-utilisateursmoi.png)
 
 
-![Rapport gpresult de l'utilisateur b.lee](screenshots/19-resultatGPresult.png)
+![Rapport gpresult de l'utilisateur b.lee](screenshots/19-resultat-gpresult.png)
 
 
 
@@ -173,7 +173,7 @@ Les paramètres visibles dans la stratégie sont les suivants :
 | Durée de vie maximale | 90 jours |
 | Durée de vie minimale | 1 jour |
 
-![Paramètres de stratégie de mot de passe dans Default Domain Policy](screenshots/20-GPOMDP.png)
+![Paramètres de stratégie de mot de passe dans Default Domain Policy](screenshots/20-gpo-mdp.png)
 
 La vérification a été réalisée lors de la création d'un compte utilisateur : une tentative de définition d'un mot de passe ne respectant pas les exigences a été refusée par Active Directory. Cette capture confirme le contrôle des critères de mot de passe au moment de la création du compte.
 
