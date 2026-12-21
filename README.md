@@ -56,7 +56,11 @@ L'organisation des droits s'appuie sur le principe **AGDLP** (*Accounts → Glob
 
 Cette séparation distingue l'appartenance des utilisateurs (groupes globaux) de l'attribution des droits sur les ressources (groupes locaux de domaine). Elle facilite l'évolution des accès sans devoir modifier directement les ACL pour chaque utilisateur.
 
-**Limite de preuve dans le dépôt actuel :** les captures disponibles montrent les groupes globaux et les groupes inscrits dans les ACL du partage Volva, mais je ne retrouve pas encore de capture montrant explicitement l'imbrication des groupes globaux dans les groupes locaux de domaine. La capture dédiée à cette imbrication devra être ajoutée pour démontrer visuellement l'ensemble de la chaîne AGDLP.
+La capture suivante montre l'imbrication du groupe global `GS_Promotions` dans le groupe local de domaine `GL_formateur_promo_RW`, depuis l'onglet **Membres** des propriétés du groupe local de domaine. Elle apporte la preuve de cette étape d'imbrication dans le modèle AGDLP.
+
+![Imbrication du groupe global GS_Promotions dans le groupe local de domaine GL_formateur_promo_RW](screenshots/23-imbrication-groupes-AGDLP.png)
+
+Les captures des groupes, de cette imbrication et des autorisations NTFS/SMB illustrent les différentes étapes de la gestion des accès : comptes, groupes globaux, groupes locaux de domaine, puis attribution des permissions sur les ressources.
 
 ![Comptes utilisateurs Active Directory](screenshots/05-utilisateurs-active-directory..png)
 
